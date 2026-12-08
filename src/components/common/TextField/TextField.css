@@ -1,0 +1,17 @@
+.field { margin-top: 14px; }
+.field label {
+  display: block; margin-bottom: 6px; color: var(--mute);
+  font: 600 12px var(--font-display);
+}
+.field__control { position: relative; }
+.field input {
+  width: 100%; min-height: 46px; padding: 10px 12px;
+  background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  font: inherit;
+}
+.field input.has-end { padding-right: 48px; }
+.field input[aria-invalid='true'] { border-color: var(--danger); }
+.field__end { position: absolute; right: 3px; top: 3px; }
+.field__msg { margin: 6px 0 0; font-size: 13px; color: var(--mute); }
+.field__msg--err { color: var(--danger); }

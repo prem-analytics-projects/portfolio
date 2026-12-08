@@ -1,5 +1,10 @@
-function App() {
-  return <h1>Hello, World!</h1>;
-}
+import AppRouter from './app/routing/AppRouter';
+import { ToastProvider } from './components/feedback/ToastProvider';
 
-export default App;
+export default function App() {
+  return (
+    <ToastProvider>
+      <AppRouter />
+    </ToastProvider>
+  );
+}

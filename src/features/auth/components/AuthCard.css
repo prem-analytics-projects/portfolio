@@ -1,0 +1,49 @@
+.auth-bg {
+  position: relative; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(60vmax 40vmax at 10% 0%, color-mix(in srgb, var(--indigo) 30%, transparent), transparent 60%),
+    radial-gradient(50vmax 40vmax at 100% 100%, color-mix(in srgb, var(--teal) 20%, transparent), transparent 60%),
+    var(--bg);
+  background-size: 140% 140%, 140% 140%, auto;
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+@keyframes aurora { to { background-position: 30% 20%, 70% 80%, 0 0; } }
+.auth-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 5%, transparent 70%);
+}
+.auth-card {
+  position: relative; width: 100%; max-width: 460px; padding: 28px;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 30px 80px -40px var(--indigo);
+  animation: rise .6s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.auth-card--center { text-align: center; }
+.auth-card h1 { font-size: 26px; font-weight: 800; margin: 18px 0 6px; }
+.auth-card--center h1 { margin-top: 12px; }
+.auth-sub { color: var(--mute); margin: 0 0 6px; }
+.auth-icon {
+  width: 64px; height: 64px; margin: 0 auto; display: grid; place-items: center;
+  font-size: 28px; border-radius: 18px; background: var(--surface-2); border: 1px solid var(--line);
+}
+.auth-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.auth-msg { min-height: 22px; margin: 12px 0 0; font-size: 14px; color: var(--mute); }
+.auth-msg--err { color: var(--danger); }
+.auth-msg--ok { color: var(--teal); }
+.auth-actions { display: grid; gap: 8px; margin-top: 14px; }
+.auth-link {
+  background: none; border: 0; padding: 10px 0; cursor: pointer; text-decoration: none;
+  color: var(--teal); font: 600 14px var(--font-display);
+}
+.auth-link--right { display: block; margin-left: auto; padding-bottom: 0; }
+.auth-link--center { display: block; text-align: center; margin: 8px auto 0; }
+@media (max-width: 460px) {
+  .auth-row2 { grid-template-columns: 1fr; }
+  .auth-card { padding: 22px; }
+}

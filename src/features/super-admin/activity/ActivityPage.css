@@ -1,0 +1,8 @@
+.act-diff { display: grid; gap: 12px; }
+@media (min-width: 700px) { .act-diff { grid-template-columns: 1fr 1fr; } .act-meta { grid-column: 1 / -1; } }
+.act-diff h3 { font-size: 13px; color: var(--mute); margin-bottom: 6px; }
+.act-diff pre {
+  margin: 0; padding: 12px; max-height: 260px; overflow: auto; background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: var(--radius-md); font: 400 12px/1.5 ui-monospace, Menlo, Consolas, monospace;
+}
+.act-meta { margin: 0; overflow-wrap: anywhere; }

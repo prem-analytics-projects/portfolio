@@ -1,0 +1,9 @@
+.seg {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md);
+}
+.seg button {
+  min-height: 42px; border: 0; border-radius: var(--radius-sm); background: none;
+  color: var(--mute); font: 600 14px var(--font-display); cursor: pointer;
+}
+.seg button[aria-selected='true'] { background: var(--grad); color: var(--on-accent); }

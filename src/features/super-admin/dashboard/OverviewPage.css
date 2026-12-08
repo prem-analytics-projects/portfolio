@@ -1,0 +1,12 @@
+.ov-stats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.ov-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) { .ov-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.ov-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 20px 4px; }
+.ov-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bars { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
+.bars li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 32px; align-items: center; gap: 12px; }
+.bars__label { color: var(--mute); font: 600 13px var(--font-display); }
+.bars__track { height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.bars__fill { display: block; height: 100%; min-width: 4px; border-radius: 0 4px 4px 0; background: var(--teal); transform-origin: left; animation: grow .7s cubic-bezier(.2, .8, .2, 1) both; }
+.bars__count { font: 700 14px var(--font-display); text-align: right; }
+@keyframes grow { from { transform: scaleX(0); } }

@@ -1,0 +1,9 @@
+.sel label { display: block; margin-bottom: 6px; color: var(--mute); font: 600 12px var(--font-display); }
+.sel__wrap { position: relative; }
+.sel select {
+  width: 100%; min-height: 44px; padding: 8px 36px 8px 12px; appearance: none;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); font: 500 14px var(--font-body); cursor: pointer;
+}
+.sel select:disabled { opacity: .55; cursor: not-allowed; }
+.sel__wrap svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--mute); }

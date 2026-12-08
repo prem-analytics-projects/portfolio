@@ -1,0 +1,14 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 22px; border-radius: var(--radius-sm);
+  border: 1px solid transparent; cursor: pointer; text-decoration: none;
+  font: 700 15px var(--font-display);
+  transition: transform .15s ease, filter .15s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn--sm { min-height: 40px; padding: 0 14px; font-size: 13px; }
+.btn--full { width: 100%; }
+.btn--primary { background: var(--grad); color: var(--on-accent); }
+.btn--ghost { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+.btn--danger { background: transparent; color: var(--danger); border-color: var(--line); }
