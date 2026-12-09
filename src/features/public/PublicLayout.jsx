@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
 import { getTheme, toggleTheme } from '../../utils/theme';
 import SocialRail from './SocialRail';
+import ChatWidget from './ChatWidget';
 import { PortfolioProvider, usePortfolio } from './PortfolioContext';
 import './public.css';
 
@@ -137,6 +138,7 @@ function Frame() {
       <SocialRail />
       <main id="content" tabIndex={-1}><Outlet /></main>
       <Footer />
+      <ChatWidget />
     </div>
   );
 }

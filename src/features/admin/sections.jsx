@@ -61,6 +61,10 @@ const expFields = [
   { name: 'endDate', label: 'End date', type: 'date', hint: 'Leave empty for a current job.' },
   { name: 'current', label: 'I currently work here', type: 'checkbox', default: false },
   { name: 'description', label: 'What you did', type: 'textarea', rows: 6, full: true },
+  { name: 'architectureMediaId', label: 'Architecture image for dark mode (optional, transparent PNG)', type: 'media', mediaKind: 'image', full: true,
+    hint: 'Shown beside the text on large screens and above it on phones. Use the light-coloured artwork here: it is also the default.' },
+  { name: 'architectureLightMediaId', label: 'Architecture image for light mode (optional, transparent PNG)', type: 'media', mediaKind: 'image', full: true,
+    hint: 'Use the dark-coloured artwork here. Leave empty to show the dark-mode image in both themes.' },
   order, live,
 ];
 export const ExperiencePanel = () => (
@@ -160,7 +164,8 @@ const projectFields = [
   { name: 'endDate', label: 'End date', type: 'date' },
   { name: 'projectUrl', label: 'Live link', type: 'url', placeholder: 'https://' },
   { name: 'githubUrl', label: 'Code link', type: 'url', placeholder: 'https://github.com/…' },
-  { name: 'thumbnailMediaId', label: 'Cover image', type: 'media', mediaKind: 'image', full: true },
+  { name: 'thumbnailMediaId', label: 'Cover image (dark mode, also the default)', type: 'media', mediaKind: 'image', full: true },
+  { name: 'thumbnailLightMediaId', label: 'Cover image for light mode (optional)', type: 'media', mediaKind: 'image', full: true },
   { name: 'featured', label: 'Feature this project', type: 'checkbox', default: false },
   order, live,
 ];
@@ -194,7 +199,8 @@ const blogFields = [
   { name: 'slug', label: 'Address (slug)', full: true, max: 255, slugFrom: 'title', hint: 'Left empty, it is made from the title.' },
   { name: 'summary', label: 'Summary', type: 'textarea', rows: 3, full: true },
   { name: 'content', label: 'Post', type: 'textarea', rows: 14, required: true, full: true },
-  { name: 'coverMediaId', label: 'Cover image', type: 'media', mediaKind: 'image', full: true },
+  { name: 'coverMediaId', label: 'Cover image (dark mode, also the default)', type: 'media', mediaKind: 'image', full: true },
+  { name: 'coverLightMediaId', label: 'Cover image for light mode (optional)', type: 'media', mediaKind: 'image', full: true },
   { name: 'publicationStatus', label: 'Status', type: 'select', required: true, default: 'DRAFT',
     options: [{ value: 'DRAFT', label: 'Draft' }, { value: 'PUBLISHED', label: 'Published' }, { value: 'ARCHIVED', label: 'Archived' }] },
   order, live,

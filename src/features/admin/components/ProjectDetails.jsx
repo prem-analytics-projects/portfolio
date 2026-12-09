@@ -34,7 +34,7 @@ function DetailsModal({ project, onClose }) {
   const [newTech, setNewTech] = useState('');
   const [metric, setMetric] = useState({ metricLabel: '', metricValue: '', metricUnit: '' });
   const [gallery, setGallery] = useState(project.projectMedia || []);
-  const [shot, setShot] = useState({ mediaId: '', caption: '' });
+  const [shot, setShot] = useState({ mediaId: '', lightMediaId: '', caption: '' });
   const [busy, setBusy] = useState(false);
 
   const refresh = async () => {
@@ -147,30 +147,53 @@ function DetailsModal({ project, onClose }) {
         </form>
       </section>
       <section className="dsec">
-        <h3>Gallery</h3>
+        <h3>Images and diagrams</h3>
         <ul className="gallery">
-          {gallery.length === 0 && <li className="muted small">No screenshots yet.</li>}
+          {gallery.length === 0 && <li className="muted small">No images yet.</li>}
           {gallery.map((g) => (
             <li key={g.projectMediaId}>
-              {(g.mimeType || '').startsWith('image/') ? <img src={mediaSrc(g.mediaUrl)} alt={g.caption || g.fileName} /> : <span className="muted small">{g.fileName}</span>}
-              <span className="small">{g.caption || g.fileName}</span>
+              {(g.mimeType || '').startsWith('image/')
+                ? (g.lightMediaUrl
+                  ? (
+                    <span className="pair">
+                      <img src={mediaSrc(g.mediaUrl)} alt={`${g.caption || g.fileName}, dark version`} title="Dark version" />
+                      <img src={mediaSrc(g.lightMediaUrl)} alt={`${g.caption || g.fileName}, light version`} title="Light version" />
+                    </span>
+                  )
+                  : <img src={mediaSrc(g.mediaUrl)} alt={g.caption || g.fileName} />)
+                : <span className="muted small">{g.fileName}</span>}
+              <span className="small">{g.caption || g.fileName}{g.lightMediaUrl ? ' (dark + light)' : ''}</span>
               <button type="button" className="x" aria-label={`Remove ${g.caption || g.fileName}`} disabled={busy}
                       onClick={() => run(() => galleryApi.remove(g.projectMediaId))}><FiX aria-hidden="true" /></button>
             </li>
           ))}
         </ul>
-        <MediaField label="Add an image" value={shot.mediaId} onChange={(v) => setShot({ ...shot, mediaId: v })} kind="image" />
+        <p className="muted small">
+          Add one image, or a diagram with two versions. Visitors in light mode see the light version, and everyone else sees the main one.
+          If you add only one image, it is used in both modes.
+        </p>
+        <MediaField label="Main image (dark version)" value={shot.mediaId} onChange={(v) => setShot({ ...shot, mediaId: v })} kind="image" />
+        <MediaField label="Light version (optional)" value={shot.lightMediaId} onChange={(v) => setShot({ ...shot, lightMediaId: v })} kind="image" />
         <form className="inline-add" onSubmit={(e) => {
           e.preventDefault();
           if (!shot.mediaId) return;
+          if (shot.lightMediaId && shot.lightMediaId === shot.mediaId) {
+            toast.error('The light version must be a different file from the main image.');
+            return;
+          }
           run(async () => {
-            await galleryApi.add({ mediaId: Number(shot.mediaId), caption: shot.caption.trim() || null, displayOrder: gallery.length });
-            setShot({ mediaId: '', caption: '' });
+            await galleryApi.add({
+              mediaId: Number(shot.mediaId),
+              lightMediaId: shot.lightMediaId ? Number(shot.lightMediaId) : null,
+              caption: shot.caption.trim() || null,
+              displayOrder: gallery.length,
+            });
+            setShot({ mediaId: '', lightMediaId: '', caption: '' });
           }, 'Image added');
         }}>
           <div className="fx"><label htmlFor="pg-c">Caption (optional)</label>
             <input id="pg-c" value={shot.caption} onChange={(e) => setShot({ ...shot, caption: e.target.value })} /></div>
-          <Button type="submit" size="sm" variant="ghost" disabled={!shot.mediaId || busy}>Add to gallery</Button>
+          <Button type="submit" size="sm" variant="ghost" disabled={!shot.mediaId || busy}>Add image</Button>
         </form>
       </section>
     </Modal>

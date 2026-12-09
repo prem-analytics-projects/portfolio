@@ -5,6 +5,7 @@ import { usePortfolio } from '../PortfolioContext';
 import { mediaSrc } from '../publicApi';
 import { fullDate, readMinutes } from '../format';
 import Markdown from '../Markdown';
+import ThemedImage from '../ThemedImage';
 import { PageState } from './HomePage';
 
 export default function BlogPostPage() {
@@ -29,6 +30,7 @@ export default function BlogPostPage() {
   }
 
   const cover = mediaSrc(post.coverImageUrl);
+  const coverLight = mediaSrc(post.coverLightImageUrl);
   return (
     <article className="page article">
       <div className="wrap wrap--narrow">
@@ -36,7 +38,7 @@ export default function BlogPostPage() {
         <h1 className="page__title">{post.title}</h1>
         <p className="muted">{fullDate(post.publishedAt)}{post.publishedAt ? ', ' : ''}{readMinutes(post.content)} min read</p>
         {post.summary && <p className="page__lead">{post.summary}</p>}
-        {cover && <img className="article__cover" src={cover} alt="" />}
+        <ThemedImage className="article__cover" dark={cover} light={coverLight} />
         <Markdown text={post.content} />
         {((post.categories || []).length > 0 || (post.tags || []).length > 0) && (
           <ul className="chips article__tags" aria-label="Topics">

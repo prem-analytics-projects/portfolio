@@ -59,3 +59,6 @@ export async function loadPortfolio() {
 }
 
 export const sendMessage = (body) => http.post(`${P}/contact-messages`, body).then((r) => r.data);
+
+// Chat box. The server answers only from public portfolio data and limits how often it can be called.
+export const askChat = (message, history = []) => http.post(`${P}/chat`, { message, history }).then((r) => r.data);

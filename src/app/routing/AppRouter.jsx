@@ -22,6 +22,7 @@ import PublicLayout from '../../features/public/PublicLayout';
 import HomePage from '../../features/public/pages/HomePage';
 import BlogListPage from '../../features/public/pages/BlogListPage';
 import BlogPostPage from '../../features/public/pages/BlogPostPage';
+import ProjectPage from '../../features/public/pages/ProjectPage';
 import RequireRole from './RequireRole';
 
 export default function AppRouter() {
@@ -31,6 +32,7 @@ export default function AppRouter() {
         <Route path="/" element={<HomePage />} />
         <Route path="/blog" element={<BlogListPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/projects/:projectId" element={<ProjectPage />} />
       </Route>
       <Route path="/auth" element={<AuthPage />} />
       <Route path="/verify-email-sent" element={<VerifyEmailSent />} />
